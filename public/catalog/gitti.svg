@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-label="Gitti stone chips">
+  <rect width="400" height="260" rx="20" fill="#F5F5F4"/>
+  <rect x="24" y="24" width="352" height="212" rx="16" fill="#E7E5E4"/>
+  <circle cx="110" cy="110" r="18" fill="#78716C"/>
+  <circle cx="160" cy="95" r="14" fill="#57534E"/>
+  <circle cx="205" cy="125" r="16" fill="#78716C"/>
+  <circle cx="255" cy="100" r="12" fill="#A8A29E"/>
+  <circle cx="290" cy="135" r="18" fill="#57534E"/>
+  <circle cx="145" cy="155" r="13" fill="#A8A29E"/>
+  <circle cx="220" cy="165" r="15" fill="#78716C"/>
+  <text x="200" y="220" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#44403C">Gitti</text>
+</svg>

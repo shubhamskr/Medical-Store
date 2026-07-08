@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-label="Construction charcoal">
+  <rect width="400" height="260" rx="20" fill="#FAFAF9"/>
+  <rect x="30" y="120" width="340" height="90" rx="16" fill="#292524"/>
+  <ellipse cx="90" cy="165" rx="28" ry="18" fill="#44403C"/>
+  <ellipse cx="160" cy="155" rx="34" ry="22" fill="#57534E"/>
+  <ellipse cx="240" cy="168" rx="26" ry="16" fill="#44403C"/>
+  <ellipse cx="310" cy="160" rx="30" ry="20" fill="#57534E"/>
+  <text x="200" y="50" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#44403C">Construction Charcoal</text>
+</svg>

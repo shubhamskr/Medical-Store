@@ -1,0 +1,10 @@
+ALTER TABLE "ServiceOrder" ADD COLUMN "visitOtp" TEXT;
+ALTER TABLE "ServiceOrder" ADD COLUMN "visitOtpGeneratedAt" TIMESTAMP(3);
+ALTER TABLE "ServiceOrder" ADD COLUMN "visitOtpVerifiedAt" TIMESTAMP(3);
+ALTER TABLE "ServiceOrder" ADD COLUMN "completionOtp" TEXT;
+ALTER TABLE "ServiceOrder" ADD COLUMN "completionOtpGeneratedAt" TIMESTAMP(3);
+ALTER TABLE "ServiceOrder" ADD COLUMN "completionOtpVerifiedAt" TIMESTAMP(3);
+ALTER TABLE "ServiceOrder" ADD COLUMN "completedAt" TIMESTAMP(3);
+ALTER TABLE "ServiceOrder" ADD COLUMN "cancelledAt" TIMESTAMP(3);
+ALTER TABLE "ServiceOrder" ADD COLUMN "rating" INTEGER;
+ALTER TABLE "ServiceOrder" ADD COLUMN "ratedAt" TIMESTAMP(3);

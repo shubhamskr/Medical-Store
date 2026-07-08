@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-label="Balu construction sand">
+  <rect width="400" height="260" rx="20" fill="#FFFBEB"/>
+  <rect x="24" y="24" width="352" height="212" rx="16" fill="#FEF3C7"/>
+  <path d="M60 170 Q120 120 200 150 T340 130 L340 190 L60 190 Z" fill="#F59E0B"/>
+  <path d="M80 175 Q140 145 210 165 T320 150 L320 185 L80 185 Z" fill="#D97706"/>
+  <text x="200" y="220" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#92400E">Balu</text>
+</svg>

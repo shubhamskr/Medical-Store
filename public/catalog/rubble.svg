@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-label="Rubble malba">
+  <rect width="400" height="260" rx="20" fill="#F8FAFC"/>
+  <rect x="24" y="24" width="352" height="212" rx="16" fill="#E2E8F0"/>
+  <rect x="80" y="120" width="42" height="28" rx="4" fill="#64748B" transform="rotate(-12 101 134)"/>
+  <rect x="140" y="105" width="50" height="34" rx="4" fill="#475569" transform="rotate(8 165 122)"/>
+  <rect x="210" y="130" width="38" height="26" rx="4" fill="#64748B" transform="rotate(-18 229 143)"/>
+  <rect x="260" y="110" width="46" height="30" rx="4" fill="#334155" transform="rotate(10 283 125)"/>
+  <rect x="170" y="155" width="44" height="28" rx="4" fill="#475569" transform="rotate(-6 192 169)"/>
+  <text x="200" y="220" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#334155">Rubble</text>
+</svg>

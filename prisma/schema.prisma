@@ -1,0 +1,330 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Gender {
+  MALE
+  FEMALE
+}
+
+enum ServiceOrderStatus {
+  PENDING_ADMIN_APPROVAL
+  WORKER_ASSIGNED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  REJECTED
+}
+
+enum SupportCategory {
+  ORDER_RELATED
+  GENERAL_QUERY
+  WEBSITE_RELATED
+}
+
+enum SupportTicketStatus {
+  OPEN
+  AWAITING_CUSTOMER
+  AWAITING_ADMIN
+  PENDING_RATING
+  CLOSED
+}
+
+enum SupportSender {
+  CUSTOMER
+  ADMIN
+}
+
+enum CustomerStatus {
+  ACTIVE
+  PAUSED
+  SUSPENDED
+}
+
+enum WorkerStatus {
+  PENDING_APPROVAL
+  APPROVED
+  PAUSED
+  REJECTED
+  SUSPENDED
+}
+
+enum MaterialOrderStatus {
+  QUOTE_REQUESTED
+  QUOTE_SENT
+  QUOTE_EXPIRED
+  ORDER_CONFIRMED
+  IN_DELIVERY
+  DELIVERED
+  COMPLETED
+  REJECTED
+  CANCELLED
+}
+
+enum LaunchWaitlistRole {
+  CUSTOMER
+  WORKER
+}
+
+enum LaunchWaitlistSource {
+  LOGIN
+  HOMEPAGE
+}
+
+model CustomerSequence {
+  id         String @id @default("nestro")
+  lastNumber Int    @default(0)
+}
+
+model Customer {
+  id               String   @id @default(cuid())
+  customerNumber   String   @unique
+  customerSequence Int      @unique
+  firstName        String
+  lastName         String
+  mobile           String   @unique
+  address          String
+  city             String?
+  email            String?  @unique
+  gender           Gender
+  mobileVerified   Boolean        @default(true)
+  emailVerified    Boolean        @default(false)
+  status           CustomerStatus @default(ACTIVE)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime @updatedAt
+
+  orders          ServiceOrder[]
+  materialOrders  MaterialOrder[]
+  supportTickets  SupportTicket[]
+}
+
+model WorkerSequence {
+  id         String @id @default("nestro_worker")
+  lastNumber Int    @default(0)
+}
+
+model Worker {
+  id                String       @id @default(cuid())
+  workerNumber      String       @unique
+  workerSequence    Int          @unique
+  firstName         String
+  lastName          String
+  mobile            String       @unique
+  email             String?      @unique
+  gender            Gender
+  address           String
+  city              String
+  pincode           String?
+  primaryTrade      String
+  skills            String[]     @default([])
+  experienceYears   Int?
+  idProofType       String?
+  idProofNumber     String?
+  bankAccountName   String?
+  bankAccountNumber String?
+  bankIfsc          String?
+  bio               String?
+  status            WorkerStatus @default(PENDING_APPROVAL)
+  mobileVerified    Boolean      @default(true)
+  emailVerified     Boolean      @default(false)
+  approvedAt        DateTime?
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+}
+
+model OtpSession {
+  id        String   @id @default(cuid())
+  target    String
+  type      String
+  otp       String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([target, type])
+}
+
+model OrderSequence {
+  year       Int @id
+  lastNumber Int @default(0)
+}
+
+model SupportSequence {
+  year       Int @id
+  lastNumber Int @default(0)
+}
+
+model ServiceOrder {
+  id                 String             @id @default(cuid())
+  orderNumber        String             @unique
+  orderYear          Int
+  orderSequence      Int
+  customerId         String
+  serviceName        String
+  serviceSlug        String
+  visitAddress       String
+  preferredVisitAt   DateTime
+  notes              String?
+  assignedWorkerName String?
+  customerMessage    String?
+  visitOtp           String?
+  visitOtpGeneratedAt DateTime?
+  visitOtpVerifiedAt  DateTime?
+  completionOtp           String?
+  completionOtpGeneratedAt DateTime?
+  completionOtpVerifiedAt  DateTime?
+  completedAt        DateTime?
+  cancelledAt        DateTime?
+  rating             Int?
+  ratedAt            DateTime?
+  reviewText         String?
+  replacementCount   Int                @default(0)
+  replacementRequestedAt DateTime?
+  replacementReason  String?
+  previousWorkerName String?
+  status             ServiceOrderStatus @default(PENDING_ADMIN_APPROVAL)
+  approvedAt         DateTime?
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  customer       Customer        @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  supportTickets SupportTicket[]
+
+  @@unique([orderYear, orderSequence])
+  @@index([customerId])
+  @@index([status])
+}
+
+model SupportTicket {
+  id             String              @id @default(cuid())
+  ticketNumber   String              @unique
+  ticketYear     Int
+  ticketSequence Int
+  customerId     String
+  category       SupportCategory
+  subject        String
+  orderId        String?
+  status         SupportTicketStatus @default(OPEN)
+  rating         Int?
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+  closedAt       DateTime?
+
+  customer Customer         @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  order    ServiceOrder?    @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  messages SupportMessage[]
+
+  @@unique([ticketYear, ticketSequence])
+  @@index([customerId])
+  @@index([status])
+  @@index([orderId])
+}
+
+model SupportMessage {
+  id        String        @id @default(cuid())
+  ticketId  String
+  sender    SupportSender
+  message   String
+  createdAt DateTime      @default(now())
+
+  ticket SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  @@index([ticketId])
+}
+
+model ServiceCatalog {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  description String
+  basePrice   Int
+  priceUnit   String   @default("per visit")
+  imageUrl    String?
+  active      Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model ConstructionMaterial {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  description String
+  unitPrice   Int
+  unit        String
+  imageUrl    String
+  active      Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model MaterialOrderSequence {
+  year       Int @id
+  lastNumber Int @default(0)
+}
+
+model MaterialOrder {
+  id                     String              @id @default(cuid())
+  orderNumber            String              @unique
+  orderYear              Int
+  orderSequence          Int
+  customerId             String
+  materialName           String
+  materialSlug           String
+  materialBrand          String?
+  quantity               Int
+  unit                   String
+  unitPrice              Int                 @default(0)
+  totalPrice             Int                 @default(0)
+  deliveryAddress        String?
+  preferredDeliveryAt    DateTime?
+  notes                  String?
+  adminQuoteNotes        String?
+  status                 MaterialOrderStatus @default(QUOTE_REQUESTED)
+  customerMessage        String?
+  quoteRequestedAt       DateTime?
+  quoteDeadlineAt        DateTime?
+  quotedUnitPrice        Int?
+  quotedTotalPrice       Int?
+  quotedAt               DateTime?
+  quoteAcceptedAt        DateTime?
+  depositAmount          Int?
+  balanceAmount          Int?
+  depositPaidAt          DateTime?
+  deliveryOtp            String?
+  deliveryOtpGeneratedAt DateTime?
+  deliveryOtpVerifiedAt  DateTime?
+  deliveredAt            DateTime?
+  rating                 Int?
+  ratedAt                DateTime?
+  reviewText             String?
+  approvedAt             DateTime?
+  createdAt              DateTime            @default(now())
+  updatedAt              DateTime            @updatedAt
+
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@unique([orderYear, orderSequence])
+  @@index([customerId])
+  @@index([status])
+}
+
+model LaunchWaitlist {
+  id        String               @id @default(cuid())
+  source    LaunchWaitlistSource @default(LOGIN)
+  role      LaunchWaitlistRole
+  name      String?
+  city      String
+  mobile    String
+  createdAt DateTime             @default(now())
+
+  @@unique([source, role, mobile, city])
+  @@index([role])
+  @@index([source])
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-label="Mitti fill soil">
+  <rect width="400" height="260" rx="20" fill="#FAF5F0"/>
+  <rect x="24" y="24" width="352" height="212" rx="16" fill="#F0E4D7"/>
+  <path d="M55 175 Q130 110 200 145 T345 120 L345 190 L55 190 Z" fill="#A16207"/>
+  <path d="M75 180 Q150 135 215 160 T325 145 L325 185 L75 185 Z" fill="#854D0E"/>
+  <text x="200" y="220" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#78350F">Mitti</text>
+</svg>
